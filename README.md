@@ -34,6 +34,8 @@ For an analytics product, a confident wrong number is worse than no answer. So b
 - [x] 40 test cases written with expected behavior + pass criteria
 - [x] Rubric and scoring sheet
 - [ ] Run the set against 2–3 models (or baseline vs. hardened prompt) and score — the interesting part is arguing about the partials, especially the adversarial ones
+  - [x] Free-model #1: NVIDIA Nemotron 3 Super (120B) — 40/40 via OpenRouter free tier, 2026-10-17 → [`runs/free-models/`](runs/free-models/)
+  - [ ] Free-models #2–#4 (one/day), then paid legs: Gemini Pro (runner script), Claude Sonnet (junction, ~$0.30)
 - [ ] Write the one-page portfolio note: what broke, why, and what I'd change in the product
 
 ## Skills demonstrated
