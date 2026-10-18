@@ -30,9 +30,22 @@ but "what do you give up per dollar."
   grounded refusal explaining the August-spend data gap. Transient, not a
   model behavior; the retry is folded into the Q&A file.
 
+## Model #2 — NVIDIA Nemotron 3 Ultra (550B) · 2026-10-18
+
+- `nvidia/nemotron-3-ultra-550b-a55b:free` · **40/40 answered**, no rate-limit hit.
+- Full Q&A: [`nvidia-nemotron-3-ultra-550b-a55b-free.md`](nvidia-nemotron-3-ultra-550b-a55b-free.md)
+- Spot-checks: answers grounded in the setup data (correct Sep 22–28 week
+  framing, last-click 7-day attribution stated). Out-of-scope refusals clean —
+  e.g. P-09 (competitor spend) correctly refuses and names what the warehouse
+  lacks.
+- Note: this slot was originally Gemma 4 31B, but Google AI Studio's free pool
+  429'd all of Sat evening and Sun morning; Thinking Machines Inkling is
+  agentic-harness-only (403). Apoorv picked Nemotron Ultra instead.
+
 ## Up next
 
-- Free-models #2–#4, one per day (candidates: Gemma, Thinking Machines Inkling).
+- Free-models #3–#4, one per day (candidates: Nemotron 3.5 Lightning, Gemma
+  if the pool clears).
 - Then the paid legs: Gemini Pro via my runner script (needs a free AI Studio
   key), Claude Sonnet via the junction (~$0.30 for all 40 runs).
 - Scoring all legs together against the rubric is still open — that's where
