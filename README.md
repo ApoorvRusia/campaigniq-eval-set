@@ -6,6 +6,10 @@ Built as part of my *Project AI learning* sprint: a hands-on AI product manageme
 
 **Landing page:** https://apoorvrusia.github.io/campaigniq-eval-set/ — results, category breakdowns, and learnings in one page.
 
+**Watch the demo (71 seconds):** what the eval tests, how 7 models scored, and how to run it yourself.
+
+[![Watch the demo](docs/demo-poster.jpg)](https://apoorvrusia.github.io/campaigniq-eval-set/demo.mp4)
+
 **Run it yourself:** [`RUN-IT-YOURSELF.md`](RUN-IT-YOURSELF.md) — run the 40 cases against any OpenAI-compatible model (or local Ollama) in ~10 minutes, score under the same rubric, and adapt the set to your own domain.
 
 ## The problem
