@@ -6,6 +6,8 @@ Built as part of my *Project AI learning* sprint: a hands-on AI product manageme
 
 **Landing page:** https://apoorvrusia.github.io/campaigniq-eval-set/ — results, category breakdowns, and learnings in one page.
 
+**Run it yourself:** [`RUN-IT-YOURSELF.md`](RUN-IT-YOURSELF.md) — run the 40 cases against any OpenAI-compatible model (or local Ollama) in ~10 minutes, score under the same rubric, and adapt the set to your own domain.
+
 ## The problem
 
 CampaignIQ sits on top of `marketing.campaigns` and `marketing.daily_performance` and answers questions like "how did our campaigns do last week?" That sounds simple until the model:
