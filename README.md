@@ -60,7 +60,6 @@ The rulings that settled the rubric now read as product policy: no delivered ans
 - [x] 40 test cases written with expected behavior + pass criteria
 - [x] Rubric and scoring sheet
 - [x] Run the set against 7 models and score — all 82 close calls ruled, final scores merged (PR #7)
-- [x] One-page portfolio note: what broke, why, and what I'd change in the product
 - [ ] Score additional models under the settled rubric as addenda — the bar is set, new models just have to clear it
 - [ ] Turn the 8 rulings into regression tests so any future model swap re-proves itself against the same bar
 
