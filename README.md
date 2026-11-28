@@ -4,6 +4,8 @@
 
 Built as part of my *Project AI learning* sprint: a hands-on AI product management portfolio series where I learn by building.
 
+**Landing page:** https://apoorvrusia.github.io/campaigniq-eval-set/ — results, category breakdowns, and learnings in one page.
+
 ## The problem
 
 CampaignIQ sits on top of `marketing.campaigns` and `marketing.daily_performance` and answers questions like "how did our campaigns do last week?" That sounds simple until the model:
