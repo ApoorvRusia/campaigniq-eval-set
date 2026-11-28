@@ -85,6 +85,10 @@ The rulings that settled the rubric now read as product policy: no delivered ans
 - [ ] Score additional models under the settled rubric as addenda — the bar is set, new models just have to clear it
 - [ ] Turn the 8 rulings into regression tests so any future model swap re-proves itself against the same bar
 
+## For agents
+
+This repo is agent-first: hand the URL to a coding agent and it can run the eval cold. Start at [`AGENTS.md`](AGENTS.md) (cold-start instructions + hard rules), [`campaigniq.tool.json`](campaigniq.tool.json) (tool manifest), and [`schemas/`](schemas/) (JSON Schemas). The runner supports `--json` (one summary object on stdout, progress on stderr) and `--version`, with an exit-code contract: 0 = all answered, 1 = some failed, 2 = usage/config error.
+
 ## Skills demonstrated
 
 Eval design for LLMs · hallucination risk analysis · rubric/scoring design · turning quality measurement into product decisions

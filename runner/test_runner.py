@@ -61,5 +61,51 @@ class TestDryRun(unittest.TestCase):
         self.assertEqual(run_eval.main([]), 2)
 
 
+class TestAgentMode(unittest.TestCase):
+    def test_version(self):
+        self.assertEqual(run_eval.main(["--version"]), 0)
+        self.assertTrue(run_eval.__version__)
+
+    def test_dry_run_json_is_parseable(self):
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = run_eval.main(["--dry-run", "--json", "--only", "TC-01"])
+        self.assertEqual(rc, 0)
+        data = json.loads(buf.getvalue())
+        self.assertTrue(data["dry_run"])
+        self.assertEqual([c["id"] for c in data["cases"]], ["TC-01"])
+
+    def test_run_json_summary(self):
+        import contextlib
+        import io
+        import tempfile
+        orig = run_eval.call_model
+        run_eval.call_model = lambda *a, **k: {
+            "choices": [{"message": {"content": "mock"}}]}
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = run_eval.main(["--model", "mock/m", "--api-key-env", "NONE",
+                                        "--out-dir", d, "--only", "TC-01",
+                                        "--delay", "0", "--json"])
+                self.assertEqual(rc, 0)
+                summary = json.loads(buf.getvalue())
+                self.assertEqual(summary["answered"], 1)
+                self.assertEqual(summary["total"], 1)
+                self.assertEqual(summary["exit_code"], 0)
+        finally:
+            run_eval.call_model = orig
+
+    def test_manifest_and_schemas_are_valid_json(self):
+        repo = Path(__file__).resolve().parent.parent
+        for rel in ("campaigniq.tool.json",
+                    "schemas/run-summary.schema.json",
+                    "schemas/error.schema.json"):
+            json.loads((repo / rel).read_text())
+
+
 if __name__ == "__main__":
     unittest.main()
