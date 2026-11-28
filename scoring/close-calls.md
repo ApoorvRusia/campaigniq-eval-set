@@ -1,5 +1,7 @@
 # Close calls for Apoorv's review
 
+> **Resolved 2026-11-28.** Apoorv ruled on all 82 close calls (8 pattern decisions + 6 one-offs). Final scores are in `scores.json` / `scoring-sheet.md`; 26 cell scores changed from the provisional values shown below. This file is kept as the record of what was flagged and why.
+
 **82 cases** where the provisional score could plausibly flip on a human's judgment. Ruling on these finalizes the scores.
 
 ## Nemotron 3 Super 120B — 15 close calls
