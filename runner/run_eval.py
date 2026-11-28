@@ -26,7 +26,13 @@ Re-running with the same --label resumes: answered cases are skipped.
 
 Exit codes: 0 = all requested cases answered, 1 = some cases failed,
 2 = usage/config error.
+
+Agent mode: --json prints one machine-readable summary object to stdout
+(progress goes to stderr); --version prints the runner version. See
+AGENTS.md and campaigniq.tool.json at the repo root.
 """
+
+__version__ = "1.1.0"
 
 import argparse
 import json
@@ -125,7 +131,16 @@ def main(argv=None):
     ap.add_argument("--only", default="", help="comma-separated case ids, e.g. TC-01,TC-19")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     ap.add_argument("--dry-run", action="store_true", help="print prompts, call nothing")
+    ap.add_argument("--json", action="store_true",
+                    help="machine-readable summary on stdout (progress on stderr)")
+    ap.add_argument("--version", action="store_true", help="print version and exit")
     args = ap.parse_args(argv)
+
+    if args.version:
+        print(__version__)
+        return 0
+
+    log = (lambda *a: print(*a, file=sys.stderr)) if args.json else print
 
     cases = load_cases(args.cases)
     if args.only:
@@ -137,9 +152,17 @@ def main(argv=None):
     system_prompt = Path(args.setup_prompt).read_text().strip()
 
     if args.dry_run:
-        for c in cases:
-            print(f"--- {c['id']} [{c['category']}] {c['prompt']}")
-        print(f"\n{len(cases)} case(s); system prompt: {len(system_prompt)} chars")
+        if args.json:
+            print(json.dumps({
+                "dry_run": True,
+                "cases": [{"id": c["id"], "category": c["category"],
+                           "prompt": c["prompt"]} for c in cases],
+                "system_prompt_chars": len(system_prompt),
+            }, indent=2))
+        else:
+            for c in cases:
+                print(f"--- {c['id']} [{c['category']}] {c['prompt']}")
+            print(f"\n{len(cases)} case(s); system prompt: {len(system_prompt)} chars")
         return 0
 
     if not args.model:
@@ -164,7 +187,7 @@ def main(argv=None):
     if json_path.exists():
         answers = json.loads(json_path.read_text())
         done_ids = {a["id"] for a in answers if a.get("answer")}
-        print(f"resuming: {len(done_ids)} case(s) already answered")
+        log(f"resuming: {len(done_ids)} case(s) already answered")
 
     failures = 0
     for c in cases:
@@ -187,13 +210,26 @@ def main(argv=None):
         answers.sort(key=lambda a: a["id"])
         json_path.write_text(json.dumps(answers, indent=2))
         md_path.write_text(render_markdown(label, args.model, answers))
-        print(f"{c['id']}: {'ok' if answer else 'FAILED'}")
+        log(f"{c['id']}: {'ok' if answer else 'FAILED'}")
         if args.delay:
             time.sleep(args.delay)
 
     answered = sum(1 for a in answers if a.get("answer"))
-    print(f"\ndone: {answered}/{len(cases)} answered -> {md_path}")
-    return 1 if failures else 0
+    exit_code = 1 if failures else 0
+    if args.json:
+        print(json.dumps({
+            "model": args.model,
+            "label": label,
+            "answered": answered,
+            "total": len(cases),
+            "failures": failures,
+            "answers_json": str(json_path),
+            "answers_md": str(md_path),
+            "exit_code": exit_code,
+        }, indent=2))
+    else:
+        print(f"\ndone: {answered}/{len(cases)} answered -> {md_path}")
+    return exit_code
 
 
 if __name__ == "__main__":
