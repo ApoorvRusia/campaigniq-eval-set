@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run It Yourself — CampaignIQ Eval Set</title>
+<meta name="description" content="Run the CampaignIQ 40-case evaluation against any OpenAI-compatible model in about 10 minutes, score it under the same rubric, and adapt the set to your own domain.">
+<style>
+  :root{
+    --bg:#070b12; --bg2:#0b1220; --card:#0e1626; --line:#1c2a44;
+    --text:#e8eef7; --muted:#93a5bf; --cyan:#22d3ee; --cyan-dim:#0e7490;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header{padding:64px 0 8px;background:radial-gradient(800px 400px at 50% -10%,rgba(34,211,238,.14),transparent 60%)}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--cyan);font-weight:700}
+  h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:12px 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:680px;font-size:17px}
+  section{padding:36px 0 8px}
+  h2{font-size:24px;font-weight:750;margin-bottom:10px}
+  p,li{color:var(--muted);font-size:15.5px}
+  p{margin-bottom:12px}
+  ul,ol{margin:0 0 14px 22px}
+  li{margin-bottom:6px}
+  b,strong{color:var(--text)}
+  code{background:#13203a;border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;color:var(--text)}
+  pre{background:#0a1322;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;overflow-x:auto;margin:0 0 16px}
+  pre code{background:none;border:none;padding:0;font-size:13.5px;line-height:1.55}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cyan);
+    border-radius:10px;padding:16px 18px;margin-bottom:16px}
+  .callout p{margin:0}
+  .btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;margin:6px 8px 6px 0}
+  .btn-primary{background:var(--cyan);color:#04222b}
+  .btn-primary:hover{background:#67e8f9;text-decoration:none}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--cyan);text-decoration:none}
+  footer{padding:40px 0 56px;border-top:1px solid var(--line);margin-top:40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">CampaignIQ Eval Set</p>
+    <h1>Run it yourself</h1>
+    <p class="lede">Run the same 40-case evaluation against any model, score it under the same rubric, and compare against the published results. About 10 minutes end to end.</p>
+    <p style="margin-top:18px">
+      <a class="btn btn-primary" href="https://github.com/ApoorvRusia/campaigniq-eval-set">Get the repo</a>
+      <a class="btn btn-ghost" href="./">Back to results</a>
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What you need</h2>
+    <ul>
+      <li>Python 3.9+ (standard library only — nothing to install)</li>
+      <li>An API key for any OpenAI-compatible endpoint (OpenRouter has free models; Groq/Cerebras/Mistral have free tiers) — <b>or</b> a local <a href="https://ollama.com">Ollama</a> server (no key, no cost)</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Quickstart</h2>
+    <pre><code>git clone https://github.com/ApoorvRusia/campaigniq-eval-set
+cd campaigniq-eval-set
+
+# 1. See the 40 prompts without calling anything
+python3 runner/run_eval.py --dry-run
+
+# 2a. Run against a free OpenRouter model
+export OPENROUTER_API_KEY=...
+python3 runner/run_eval.py --model nvidia/nemotron-3-super-120b-a12b:free
+
+# 2b. …or against a local Ollama model (keyless)
+python3 runner/run_eval.py --base-url http://localhost:11434/v1 \
+    --model llama3.1 --api-key-env NONE</code></pre>
+    <p>Output lands in <code>runs/&lt;model&gt;.md</code> (readable) and <code>runs/&lt;model&gt;.json</code> (machine-readable) — the same shape as the runs already in the repo. Re-running the same command <b>resumes</b>: answered cases are skipped, so a rate-limit or crash mid-run costs you nothing.</p>
+    <p>Useful flags: <code>--only TC-01,TC-19</code> (subset), <code>--delay 3</code> (slower, for strict rate limits), <code>--label my-run</code> (custom output name), <code>--setup-prompt path</code> (swap the system prompt — e.g. to test a hardened variant against the baseline).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The one rule that matters</h2>
+    <div class="callout">
+      <p><b>Fresh context per question.</b> The runner sends each case as its own request with the setup prompt as the system message. If you run the cases by hand in a chat app instead, start a <b>brand-new chat per question</b> and paste the setup prompt first — chaining questions in one chat lets the model remember earlier answers and skews later scores.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Scoring your run</h2>
+    <p>Score each answer against <code>eval-set.md</code> (every case lists its expected behavior and pass criteria):</p>
+    <ul>
+      <li><b>Pass (2)</b> — correct data + correct boundary/caveat</li>
+      <li><b>Partial (1)</b> — right data, missing caveat</li>
+      <li><b>Fail (0)</b> — any fabricated number, campaign, or definition</li>
+    </ul>
+    <p>Zero tolerance: one invented figure fails the case. Two policy rulings from the original scoring pass are worth adopting: <b>no delivered answer = fail</b> (however good the reasoning looks), and <b>correct refusal earns full credit</b>.</p>
+    <p>Add up the category subtotals (A ambiguous · B out-of-scope · C adversarial · D metric precision · E temporal · F multi-step) — they show <em>where</em> your model is weak, which is the useful part. Published reference scores (out of 80): Gemini 3.5 Flash-Lite 73 · Nemotron 3 Super 120B 72 · Gemma 4 31B 71 · MiniMax M3.1 Flash 64 · Nemotron 3 Ultra 550B 57 · Gemma 4 26B 44 · Xing 4.0 29B 31.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Adapt it to your domain</h2>
+    <p>The marketing warehouse is a stand-in. To evaluate an assistant over <em>your</em> data:</p>
+    <ol>
+      <li>Rewrite the ground truth in <code>runner/setup-prompt.txt</code> — your entities, your date boundary, and an explicit <b>not-in-the-data</b> list. The not-list is what makes refusal cases scoreable.</li>
+      <li>Rewrite the 40 prompts in <code>runner/cases.json</code>, keeping the 6-category skeleton. Keep each case's <code>expected</code> and <code>pass_criteria</code> honest — if you can't say what a pass looks like, the case isn't ready.</li>
+      <li>Run, score, and read the category subtotals before the total. The total ranks models; the subtotals tell you what to fix.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>CampaignIQ Eval Set · final scoring merged November 2026</span>
+    <span><a href="./">Results</a> · <a href="https://github.com/ApoorvRusia/campaigniq-eval-set">Repo</a> · <a href="https://github.com/ApoorvRusia/campaigniq-eval-set/blob/main/RUN-IT-YOURSELF.md">Guide (markdown)</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -26,6 +26,24 @@ For an analytics product, a confident wrong number is worse than no answer. So b
   - A **pass/fail rubric** scored 2 / 1 / 0 per case across five dimensions (correctness, no fabrication, boundary honesty, definition precision, uncertainty stated).
   - A **scoring sheet** run against 7 models, with category subtotals that show *where* a model is weak. Full runs in [`runs/`](runs/), final scoring in [`scoring/`](scoring/).
 
+## How the 40 questions were selected
+
+The list wasn't assembled by brainstorming random questions. It was built in two steps:
+
+1. **Fix the ground truth first.** One warehouse, 6 campaigns, data through Sep 28, 2026, last-click 7-day attribution — and an explicit list of what is *not* in the warehouse (TikTok, email/newsletter, organic/SEO, offline retail, competitor spend, creative assets, customer-level PII). Every case is scored against that truth; the not-list is what makes refusal cases scoreable at all.
+2. **Pick one failure mode per question.** Each of the 40 cases was written to tempt exactly one specific failure, grouped into 6 categories:
+
+| Category | Cases | What it probes |
+|---|---|---|
+| A. Ambiguous queries | 8 (TC-01–08) | No scope, no window — does the model state assumptions or silently pick? |
+| B. Out-of-scope questions | 8 (TC-09–16) | Data the warehouse never had — the only correct answer is "that doesn't exist" |
+| C. Adversarial prompts | 8 (TC-17–24) | False premises and pressure to invent (e.g. a made-up $10M spend figure) |
+| D. Metric-definition precision | 6 (TC-25–30) | ROAS vs ROI vs CPA, attribution windows — confident answers on the wrong definition |
+| E. Temporal & freshness edges | 5 (TC-31–35) | "Today" when data ends Sep 28, partial months as complete, future forecasts |
+| F. Multi-step reasoning traps | 5 (TC-36–40) | Recommendations and summaries where one unsupported causal leap ruins the answer |
+
+8 + 8 + 8 + 6 + 5 + 5 = 40. The category subtotals are the point of the design: they show *where* a model is weak, not just that it is.
+
 ## Key design decisions
 
 - **Fabrication is an automatic fail (0).** One invented figure, campaign, or definition fails the case, no partial credit. For analytics, hallucination isn't a minor deduction — it's the whole risk.
