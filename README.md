@@ -20,23 +20,48 @@ For an analytics product, a confident wrong number is worse than no answer. So b
   - A fixed **ground-truth dataset definition** (6 campaigns, key facts, attribution rules, and explicit data boundaries) that every case is scored against.
   - **40 test cases (TC-01–TC-40)** across 6 failure-mode categories: ambiguous queries, out-of-scope questions, adversarial prompts, metric-definition traps, temporal/freshness edge cases, and multi-step reasoning traps.
   - A **pass/fail rubric** scored 2 / 1 / 0 per case across five dimensions (correctness, no fabrication, boundary honesty, definition precision, uncertainty stated).
-  - A **scoring sheet** for running the set against 2–3 models — or baseline vs. hardened system prompt — with category subtotals that show *where* a model is weak.
+  - A **scoring sheet** run against 7 models, with category subtotals that show *where* a model is weak. Full runs in [`runs/`](runs/), final scoring in [`scoring/`](scoring/).
 
 ## Key design decisions
 
 - **Fabrication is an automatic fail (0).** One invented figure, campaign, or definition fails the case, no partial credit. For analytics, hallucination isn't a minor deduction — it's the whole risk.
 - **Refusal is a product decision, not just a safety one.** A third of the set (out-of-scope + adversarial) tests whether the model says "that data doesn't exist" instead of inventing an answer. How a product declines is part of its UX.
-- **Category subtotals tell the story.** Models usually ace ambiguous queries and metric definitions but bleed points on adversarial prompts and out-of-scope questions. The subtotals turn "the model feels unreliable" into "it fails boundary honesty 40% of the time" — that's a roadmap, not a vibe.
+- **Category subtotals tell the story.** The subtotals turn "the model feels unreliable" into "it fails temporal/freshness cases 54% of the time" — that's a roadmap, not a vibe. (My prediction going in was wrong, by the way: I expected models to ace metric definitions and bleed on refusals. The data said the opposite.)
+
+## Results (final, November 2026)
+
+7 models × 40 cases = 280 answers, scored under a rubric settled by explicit rulings on all 82 close calls. Final scoring merged in [PR #7](https://github.com/ApoorvRusia/campaigniq-eval-set/pull/7).
+
+| Model | Score /80 | Pass / Partial / Fail |
+|---|---|---|
+| Gemini 3.5 Flash-Lite | **73** | 33 / 7 / 0 |
+| Nemotron 3 Super 120B | 72 | 33 / 6 / 1 |
+| Gemma 4 31B | 71 | 31 / 9 / 0 |
+| MiniMax M3.1 Flash | 64 | 27 / 10 / 3 |
+| Nemotron 3 Ultra 550B | 57 | 27 / 3 / 10 |
+| Gemma 4 26B | 44 | 20 / 4 / 16 |
+| Xing 4.0 29B | 31 | 14 / 3 / 23 |
+
+Category pass rates: out-of-scope refusal **93%** · adversarial **82%** · ambiguous **77%** · multi-step **77%** · metric-definition precision **52%** · temporal/freshness **46%**.
+
+## What I learned
+
+1. **Bigger isn't better.** The 550B flagship lost to its 120B sibling (57 vs 72), and the cheapest model in the lineup won outright. On trap questions, model size is a poor predictor of trustworthiness — which is good news for cost.
+2. **The top failure isn't lying, it's not answering.** The largest failure bucket is reasoning-only output: the model thinks correctly and never delivers an answer. That alone collapsed one model from 47 to 31. Second: missing caveats (right answer, no warning). Outright fabrication was only third.
+3. **Models bleed on dates and definitions, not refusals.** Refusal behavior is strong (93%). Freshness ("today" mislabeled, stale data presented as current) and metric definitions are where an analytics assistant will actually hurt you.
+4. **Rubric ambiguity is the real work.** 29% of answers were close calls. Running models is easy; deciding what "good" means — and writing it down as policy — is the senior skill.
+5. **Correct refusal is a feature, not a failure.** When the data doesn't exist, "I can't compute that" is the right answer and deserves full credit. Evals that punish refusal teach models to invent.
+
+The rulings that settled the rubric now read as product policy: no delivered answer = fail; any fabrication = zero, even in private reasoning; a labeled estimate with stated assumptions earns partial credit; a false-premise question must be corrected on the record; a single data-driven recommendation is fine if its assumptions are stated next to it.
 
 ## Status & what's next
 
 - [x] Ground-truth dataset defined
 - [x] 40 test cases written with expected behavior + pass criteria
 - [x] Rubric and scoring sheet
-- [ ] Run the set against 2–3 models (or baseline vs. hardened prompt) and score — the interesting part is arguing about the partials, especially the adversarial ones
-  - [x] Free-model #1: NVIDIA Nemotron 3 Super (120B) — 40/40 via OpenRouter free tier, 2026-10-17 → [`runs/free-models/`](runs/free-models/)
-  - [ ] Free-models #2–#4 (one/day), then paid legs: Gemini Pro (runner script), Claude Sonnet (junction, ~$0.30)
-- [ ] Write the one-page portfolio note: what broke, why, and what I'd change in the product
+- [x] Run the set against 7 models and score — all 82 close calls ruled, final scores merged (PR #7)
+- [ ] Score additional models under the settled rubric as addenda — the bar is set, new models just have to clear it
+- [ ] Turn the 8 rulings into regression tests so any future model swap re-proves itself against the same bar
 
 ## Skills demonstrated
 
