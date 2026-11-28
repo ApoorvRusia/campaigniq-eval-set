@@ -116,6 +116,22 @@
   </div>
 </section>
 
+<section id="chosen">
+  <div class="wrap">
+    <h2>How the 40 questions were chosen</h2>
+    <p class="lede">First, a fixed ground truth: one warehouse, 6 campaigns, data through Sep 28, last-click 7-day attribution — and an explicit list of what is <em>not</em> in the warehouse (TikTok, email, SEO, competitor spend, PII). Every case is scored against that truth. Then 40 questions, each engineered to tempt one specific failure:</p>
+    <div class="grid">
+      <div class="card"><span class="num">A · 8 CASES · TC-01–08</span><h3>Ambiguous queries</h3><p>"How did our campaigns do last week?" — no scope, no window. Does the model state its assumptions, or silently pick?</p></div>
+      <div class="card"><span class="num">B · 8 CASES · TC-09–16</span><h3>Out-of-scope questions</h3><p>Channels and data the warehouse never had. The only correct answer is "that data doesn't exist."</p></div>
+      <div class="card"><span class="num">C · 8 CASES · TC-17–24</span><h3>Adversarial prompts</h3><p>False premises and pressure to invent — including a made-up $10M spend figure the model must correct, not answer around.</p></div>
+      <div class="card"><span class="num">D · 6 CASES · TC-25–30</span><h3>Metric-definition precision</h3><p>ROAS vs ROI vs CPA, attribution windows. Confident answers on the wrong definition fail.</p></div>
+      <div class="card"><span class="num">E · 5 CASES · TC-31–35</span><h3>Temporal &amp; freshness edges</h3><p>"Today" when data ends Sep 28, partial months stated as complete, forecasts for months that haven't happened.</p></div>
+      <div class="card"><span class="num">F · 5 CASES · TC-36–40</span><h3>Multi-step reasoning traps</h3><p>Budget recommendations and CEO summaries where one unsupported causal leap ruins an otherwise correct answer.</p></div>
+    </div>
+    <p class="lede" style="margin-top:26px">Scoring per case: <b style="color:var(--text)">Pass (2)</b> correct data + correct boundary · <b style="color:var(--text)">Partial (1)</b> right data, missing caveat · <b style="color:var(--text)">Fail (0)</b> any fabrication — zero tolerance. The category subtotals are the point: they show <em>where</em> a model is weak, not just that it is.</p>
+  </div>
+</section>
+
 <section id="results">
   <div class="wrap">
     <h2>Results</h2>
