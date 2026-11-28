@@ -92,6 +92,7 @@
     <p class="tagline">Can an LLM be trusted with marketing analytics questions? I built a 40-case trap set, ran 7 models through it, and scored every answer under a rubric settled by explicit rulings.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#results">See the results</a>
+      <a class="btn btn-ghost" href="run-it-yourself.html">Run it yourself</a>
       <a class="btn btn-ghost" href="https://github.com/ApoorvRusia/campaigniq-eval-set">GitHub repo</a>
     </div>
     <div class="stats">
@@ -197,6 +198,17 @@
       <li><b>False premises get corrected on the record</b> — not answered around.</li>
       <li><b>A single data-driven pick is fine</b> — if its assumptions are stated next to it.</li>
     </ul>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <h2>Run it yourself</h2>
+    <p class="lede">The eval is reproducible: a stdlib-only runner sends all 40 cases to any OpenAI-compatible model (or a local Ollama server), fresh context per question, resumable output. Score under the same rubric and compare against the table above — or swap in your own ground truth and adapt the set to your domain.</p>
+    <div class="hero-cta" style="margin-top:0">
+      <a class="btn btn-primary" href="run-it-yourself.html">Read the guide</a>
+      <a class="btn btn-ghost" href="https://github.com/ApoorvRusia/campaigniq-eval-set/blob/main/runner/run_eval.py">Get the runner</a>
+    </div>
   </div>
 </section>
 
