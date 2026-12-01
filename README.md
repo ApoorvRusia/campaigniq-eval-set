@@ -1,16 +1,67 @@
-# CampaignIQ Eval Set
+<h1 align="center">
+  <a href="https://apoorvrusia.github.io/campaigniq-eval-set/"><img src="docs/assets/logo.webp" alt="CampaignIQ Eval Set" width="72" valign="middle" /></a> CampaignIQ Eval Set
+</h1>
 
-**Measuring LLM quality with data, not vibes.** A 40-case evaluation set for CampaignIQ — a hallucination-prone AI assistant that answers natural-language questions about paid marketing campaign performance (Google Ads + Meta Ads, US only, on a BigQuery warehouse).
+<p align="center">
+  <img src="https://img.shields.io/badge/cases-40%20%C2%B7%206%20categories-08C?style=flat" alt="40 cases, 6 categories" />
+  <img src="https://img.shields.io/badge/models%20scored-7%20%C2%B7%20280%20answers-08C?style=flat" alt="7 models, 280 answers" />
+  <img src="https://img.shields.io/badge/top%20score-Gemini%2073%2F80-08C?style=flat" alt="Top score: Gemini 73/80" />
+</p>
+
+<h2 align="center">Measuring LLM quality with data, not vibes.</h2>
+
+<p align="center">
+  A 40-case evaluation set for CampaignIQ — a hallucination-prone AI assistant that answers natural-language questions about paid marketing campaign performance (Google Ads + Meta Ads, US only, on a BigQuery warehouse). Every case is scored against a fixed ground truth, under a published rubric.
+</p>
+
+<h3 align="center"><a href="https://apoorvrusia.github.io/campaigniq-eval-set/"><ins>See the results</ins></a> &nbsp;·&nbsp; <a href="https://apoorvrusia.github.io/campaigniq-eval-set/demo.mp4"><ins>Watch the 71-second demo →</ins></a></h3>
+
+<p align="center">
+  <a href="https://apoorvrusia.github.io/campaigniq-eval-set/demo.mp4"><img src="docs/demo-poster.jpg" alt="CampaignIQ demo: what the eval tests, how 7 models scored, and how to run it yourself" width="860" /></a>
+</p>
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="middle">
+
+### 40 cases, one failure mode each
+
+Six categories: ambiguous queries, out-of-scope questions, adversarial prompts, metric-definition traps, temporal/freshness edge cases, and multi-step reasoning traps — each case written to tempt exactly one specific failure.
+
+[How the 40 questions were selected ↓](#how-the-40-questions-were-selected)
+
+</td>
+<td width="50%">
+  <a href="https://apoorvrusia.github.io/campaigniq-eval-set/demo.mp4"><img src="docs/demo-poster.jpg" alt="CampaignIQ demo poster" width="100%" /></a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### Scored, not vibes
+
+A 2/1/0 rubric across five dimensions (correctness, no fabrication, boundary honesty, definition precision, uncertainty stated), run against 7 models with category subtotals that show *where* a model is weak. Final: Gemini 73/80, Nemotron Super 72, Gemma 4 31B 71.
+
+[Results ↓](#results-final-november-2026)
+
+</td>
+<td width="50%">
+  <img src="docs/assets/logo.webp" alt="CampaignIQ mark: ascending bars with a check badge" width="100%" />
+</td>
+</tr>
+</table>
+
+**Also in the box:**
+
+- **Run it yourself** — [`RUN-IT-YOURSELF.md`](RUN-IT-YOURSELF.md): run the 40 cases against any OpenAI-compatible model (or local Ollama) in ~10 minutes, score under the same rubric, adapt the set to your own domain.
+- **Ground truth first** — one warehouse, 6 campaigns, explicit data boundaries; the not-list is what makes refusal cases scoreable at all.
+- **Full runs published** — every model's answers in [`runs/`](runs/), final scoring in [`scoring/`](scoring/).
+
+---
 
 Built as part of my *Project AI learning* sprint: a hands-on AI product management portfolio series where I learn by building.
-
-**Landing page:** https://apoorvrusia.github.io/campaigniq-eval-set/ — results, category breakdowns, and learnings in one page.
-
-**Watch the demo (71 seconds):** what the eval tests, how 7 models scored, and how to run it yourself.
-
-[![Watch the demo](docs/demo-poster.jpg)](https://apoorvrusia.github.io/campaigniq-eval-set/demo.mp4)
-
-**Run it yourself:** [`RUN-IT-YOURSELF.md`](RUN-IT-YOURSELF.md) — run the 40 cases against any OpenAI-compatible model (or local Ollama) in ~10 minutes, score under the same rubric, and adapt the set to your own domain.
 
 ## The problem
 
